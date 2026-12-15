@@ -9,7 +9,8 @@ import '@rainbow-me/rainbowkit/styles.css';
 
 const config = getDefaultConfig({
   appName: 'Ether Blade Game',
-  projectId: '044601f652123a43941d6d72612ff544',
+  // projectId: '044601f652123a43941d6d72612ff544',
+  projectId: '6e35e2436998d31c8f5ad23e76628578',
   chains: [sepolia],
   transports: {
     // Multi-RPC Fallback for high reliability & no rate limits
