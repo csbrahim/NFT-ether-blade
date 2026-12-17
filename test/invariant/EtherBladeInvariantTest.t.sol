@@ -71,6 +71,13 @@ contract EtherBladeHandler is Test {
         ghost_withdrawn += bal;
     }
 
+    /// @dev The owner repeatedly tries to renounce: it must always revert.
+    ///      Without this, the "owner never renounced" invariant would be vacuous.
+    function tryRenounce() external {
+        vm.prank(contractOwner);
+        try blade.renounceOwnership() {} catch {}
+    }
+
     function _train(uint256 tokenId, uint256 warpBy) internal {
         vm.warp(block.timestamp + warpBy);
         address tokenOwner = blade.ownerOf(tokenId);
@@ -84,7 +91,9 @@ contract EtherBladeHandler is Test {
 }
 
 contract EtherBladeInvariantTest is StdInvariant, Test {
-    uint256 constant SMALL_SUPPLY = 10; // small cap so the supply invariant is actually reachable
+    // Small supply, but larger than MAX_PER_WALLET (10): both the supply cap and the
+    // per-wallet cap can actually be reached by the 3 handler players.
+    uint256 constant SMALL_SUPPLY = 15;
     address constant OWNER = address(0xA11CE);
 
     EtherBlade public blade;
@@ -100,6 +109,13 @@ contract EtherBladeInvariantTest is StdInvariant, Test {
     function invariant_SupplyNeverExceedsMax() public view {
         assertLe(blade.totalSupply(), SMALL_SUPPLY);
         assertEq(blade.totalSupply(), handler.ghost_minted());
+    }
+
+    function invariant_PerWalletCapNeverExceeded() public view {
+        uint256 cap = blade.MAX_PER_WALLET();
+        for (uint256 i = 0; i < handler.NUM_PLAYERS(); i++) {
+            assertLe(blade.getMintedCount(handler.players(i)), cap);
+        }
     }
 
     function invariant_EthAccounting() public view {
