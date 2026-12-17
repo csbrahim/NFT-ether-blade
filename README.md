@@ -63,7 +63,7 @@ Attack power is always `10 + 15 × (level − 1)`.
 ## Architecture
 
 ```text
-ether-blade/
+NFT-ether-blade/
 ├── src/
 │   └── EtherBlade.sol
 ├── script/
@@ -81,7 +81,7 @@ ether-blade/
 
 ```bash
 git clone https://github.com/csbrahim/NFT-ether-blade.git
-cd ether-blade
+cd NFT-ether-blade
 make install
 make build
 make test
