@@ -8,6 +8,8 @@ No IPFS. No external metadata server. SVG artwork and JSON metadata are generate
 > **App (Vercel):** https://nft-ether-blade.vercel.app
 > The previous v1 deployment (`0x45F1…687E`) is deprecated: its ABI is incompatible with the current frontend.
 
+![EtherBlade app](docs/screenshot-app.png)
+
 ## Features
 
 | Feature                | Implementation                                                            |
@@ -116,6 +118,8 @@ make coverage
 | File                 | Lines            | Statements         | Branches         | Funcs            |
 | -------------------- | ---------------- | ------------------ | ---------------- | ---------------- |
 | `src/EtherBlade.sol` | **100%** (91/91) | **100%** (118/118) | **100%** (19/19) | **100%** (18/18) |
+
+![Test results](docs/screenshot-tests.png)
 
 Coverage only measures what runs; what the tests _check_ matters more. The suite therefore includes:
 
